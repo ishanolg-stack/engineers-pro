@@ -8,36 +8,36 @@
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { background: #07090e; color: #f3f4f6; margin: 0; padding: 14px; }
     .container { max-width: 620px; margin: 0 auto; }
-    .header { text-align: center; padding: 18px 12px; background: linear-gradient(145deg, #111827, #0f172a); border: 1px solid #1e293b; border-radius: 16px; margin-bottom: 12px; }
-    .badge { display: inline-block; background: #1e293b; color: #38bdf8; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; margin-bottom: 6px; letter-spacing: 0.5px; }
+    .header { text-align: center; padding: 18px 14px; background: #0f172a; border: 1px solid #1e293b; border-radius: 16px; margin-bottom: 12px; }
+    .badge { display: inline-block; background: #1e293b; color: #38bdf8; font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 99px; letter-spacing: 0.6px; margin-bottom: 6px; }
     h1 { margin: 4px 0 6px; font-size: 21px; color: #fff; }
     .sub { font-size: 12px; color: #9ca3af; margin: 0; }
-    .status-bar { display: flex; justify-content: space-between; align-items: center; background: #111827; border: 1px solid #374151; padding: 10px 14px; border-radius: 12px; margin-bottom: 12px; font-size: 12px; }
-    .dev-id { color: #fbbf24; font-weight: 800; font-size: 14px; }
-    .unlock-btn { background: #fbbf24; color: #111827; border: none; padding: 9px 14px; border-radius: 8px; font-weight: 800; cursor: pointer; font-size: 12px; }
-    .search-box { width: 100%; padding: 13px 16px; border-radius: 12px; border: 1px solid #38bdf8; background: #0b0f19; color: #fff; font-size: 15px; margin-bottom: 14px; outline: none; }
-    .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .status-bar { display: flex; justify-content: space-between; align-items: center; background: #111827; border: 1px solid #1f2937; padding: 10px 14px; border-radius: 12px; margin-bottom: 12px; font-size: 12px; }
+    .dev-id { color: #fbbf24; font-weight: 800; font-family: monospace; }
+    .unlock-btn { background: #fbbf24; color: #111827; border: none; padding: 8px 13px; border-radius: 8px; font-weight: 800; font-size: 12px; cursor: pointer; }
+    .search-box { width: 100%; padding: 13px 14px; border-radius: 12px; border: 1px solid #374151; background: #111827; color: #fff; font-size: 14px; margin-bottom: 12px; outline: none; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
     .tab { flex: 1; padding: 10px; border-radius: 10px; border: 1px solid #1f2937; background: #111827; color: #9ca3af; font-weight: 700; font-size: 12px; cursor: pointer; text-align: center; }
     .tab.active { background: #2563eb; color: #fff; border-color: #3b82f6; }
-    .card { background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 15px; margin-bottom: 12px; }
-    .card-top { display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+    .card { background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 14px; margin-bottom: 10px; }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; cursor: pointer; }
     .card h3 { margin: 0 0 4px; font-size: 15px; color: #fff; }
     .card p { margin: 0; font-size: 12px; color: #9ca3af; }
-    .tag-free { background: #065f46; color: #6ee7b7; padding: 4px 9px; border-radius: 6px; font-size: 10px; font-weight: 800; }
-    .tag-lock { background: #451a03; color: #fbbf24; padding: 4px 9px; border-radius: 6px; font-size: 10px; font-weight: 800; }
-    .content-box { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px solid #1f2937; font-size: 13px; line-height: 1.55; }
-    .term-row { background: #0b0f19; padding: 10px 12px; border-radius: 8px; margin-bottom: 8px; border-left: 3px solid #38bdf8; }
-    .lang-line { display: block; margin-bottom: 3px; }
-    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
-    .calc-input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #374151; background: #0b0f19; color: #fff; font-size: 14px; }
-    .calc-res { margin-top: 10px; padding: 12px; background: #0b0f19; border: 1px solid #10b981; border-radius: 8px; color: #6ee7b7; font-weight: 800; text-align: center; font-size: 15px; }
-    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); justify-content: center; align-items: center; padding: 16px; z-index: 99; }
-    .modal-box { background: #111827; border: 2px solid #fbbf24; border-radius: 16px; padding: 20px; width: 100%; max-width: 380px; text-align: center; }
-    .modal-box input { width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: 1px solid #374151; background: #0b0f19; color: #fff; text-align: center; font-size: 16px; text-transform: uppercase; }
-    .btn-row { display: flex; gap: 8px; margin-top: 8px; }
-    .btn-primary { flex: 1; background: #10b981; color: #052e16; border: none; padding: 12px; border-radius: 8px; font-weight: 800; cursor: pointer; }
-    .btn-copy { width: 100%; background: #1e293b; color: #38bdf8; border: 1px solid #38bdf8; padding: 10px; border-radius: 8px; font-weight: 700; cursor: pointer; margin-bottom: 8px; font-size: 13px; }
-    .btn-cancel { background: #374151; color: #fff; border: none; padding: 12px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .tag-free { background: #065f46; color: #6ee7b7; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+    .tag-lock { background: #451a03; color: #fbbf24; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+    .content-box { display: none; margin-top: 12px; border-top: 1px solid #1f2937; padding-top: 10px; }
+    .term-row { background: #0b0f19; padding: 10px; border-radius: 10px; margin-bottom: 8px; border: 1px solid #1e293b; }
+    .lang-line { display: block; margin-bottom: 4px; font-size: 13px; }
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .calc-input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #374151; background: #0b0f19; color: #fff; font-size: 14px; margin-top: 4px; }
+    .calc-res { margin-top: 10px; padding: 12px; border-radius: 10px; background: #0f172a; border: 1px solid #1e3a8a; color: #38bdf8; font-weight: 800; font-size: 14px; text-align: center; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.82); align-items: center; justify-content: center; padding: 16px; z-index: 999; }
+    .modal-box { background: #111827; border: 1px solid #374151; border-radius: 16px; padding: 18px; width: 100%; max-width: 380px; }
+    .modal-box input { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #4b5563; background: #0b0f19; color: #fff; font-size: 15px; text-transform: uppercase; margin-top: 6px; }
+    .btn-row { display: flex; gap: 8px; margin-top: 12px; }
+    .btn-primary { flex: 1; background: #10b981; color: #052e16; border: none; padding: 11px; border-radius: 10px; font-weight: 800; cursor: pointer; }
+    .btn-copy { width: 100%; background: #1e293b; color: #38bdf8; border: 1px solid #334155; padding: 9px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; margin-bottom: 6px; }
+    .btn-cancel { background: #374151; color: #fff; border: none; padding: 11px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -49,7 +49,7 @@
     </div>
 
     <div class="status-bar">
-      <div>ID: <span class="dev-id" id="my-id">MC-0000</span> • <span id="license-status" style="color:#9ca3af;">Free Preview</span></div>
+      <div>ID: <span class="dev-id" id="my-id">MC-0000</span> • <span id="plan-status" style="color:#9ca3af;">Free Preview</span></div>
       <button class="unlock-btn" onclick="openModal()">🔑 Unlock PRO</button>
     </div>
 
@@ -64,8 +64,8 @@
 
     <div id="view-calc" style="display:none;">
       <div class="card">
-        <h3>⚡ Live 4–20 mA Loop & Range Calculator (FREE)</h3>
-        <p>Convert mA signal to engineering units & percentage instantly on site</p>
+        <h3>⚡ Live 4–20 mA Loop & Range Calculator</h3>
+        <p>Convert mA signal to engineering units & % span instantly</p>
         <div class="calc-grid">
           <div><label style="font-size:11px;color:#9ca3af;">LRV (4 mA Value)</label><input type="number" id="lrv" class="calc-input" value="0" oninput="calcLoop()"></div>
           <div><label style="font-size:11px;color:#9ca3af;">URV (20 mA Value)</label><input type="number" id="urv" class="calc-input" value="100" oninput="calcLoop()"></div>
@@ -74,252 +74,606 @@
           <label style="font-size:11px;color:#9ca3af;">Measured Current (mA)</label>
           <input type="number" id="ma-in" class="calc-input" value="12" step="0.1" oninput="calcLoop()">
         </div>
-        <div class="calc-res" id="loop-out">50.0%  |  Value: 50.00</div>
+        <div class="calc-res" id="loop-out">50.0% | Value: 50.00</div>
       </div>
 
       <div class="card" id="pt100-card">
         <div class="card-top" onclick="checkProCalc()">
           <div>
             <h3>🌡️ Pt100 RTD Resistance Calculator (PRO)</h3>
-            <p>Enter temperature (°C) to verify exact Ohms (Ω) during calibration</p>
+            <p>IEC 60751 temperature (°C) to Ohms (Ω) lookup</p>
           </div>
           <span class="tag-lock" id="pt-tag">LOCKED</span>
         </div>
         <div id="pt100-body" style="display:none;margin-top:10px;">
-          <input type="number" id="temp-in" class="calc-input" value="100" placeholder="Enter °C" oninput="calcPt100()">
-          <div class="calc-res" id="pt-out">138.51 Ω (IEC 60751 Standard)</div>
+          <label style="font-size:11px;color:#9ca3af;">Temperature (°C)</label>
+          <input type="number" id="pt-temp" class="calc-input" value="100" oninput="calcPt100()">
+          <div class="calc-res" id="pt-out">138.51 Ω</div>
         </div>
       </div>
+
+      <div class="card">
+        <h3>📐 AutoCAD: Замер по чертежу и Уклон</h3>
+        <p>Перевод замера с чертежа в метры и расчёт уклона на площадке</p>
+        <div class="calc-grid">
+          <div>
+            <label style="font-size:11px;color:#9ca3af;">Замер на чертеже (мм)</label>
+            <input type="number" id="cad-mm" class="calc-input" value="45" oninput="calcCad()">
+          </div>
+          <div>
+            <label style="font-size:11px;color:#9ca3af;">Масштаб (1 : X)</label>
+            <select id="cad-scale" class="calc-input" onchange="calcCad()">
+              <option value="50">1 : 50</option>
+              <option value="100" selected>1 : 100</option>
+              <option value="200">1 : 200</option>
+              <option value="500">1 : 500</option>
+            </select>
+          </div>
+        </div>
+        <div class="calc-res" id="cad-out">Реальная длина: 4.50 м</div>
+
+        <div class="calc-grid" style="margin-top:12px;">
+          <div>
+            <label style="font-size:11px;color:#9ca3af;">Длина трассы (метры)</label>
+            <input type="number" id="slope-m" class="calc-input" value="5" oninput="calcCad()">
+          </div>
+          <div>
+            <label style="font-size:11px;color:#9ca3af;">Уклон (1 : X)</label>
+            <select id="slope-ratio" class="calc-input" onchange="calcCad()">
+              <option value="10" selected>1 : 10 (100 мм/м)</option>
+              <option value="20">1 : 20 (50 мм/м)</option>
+              <option value="50">1 : 50 (20 мм/м)</option>
+              <option value="100">1 : 100 (10 мм/м)</option>
+            </select>
+          </div>
+        </div>
+        <div class="calc-res" id="slope-out">Перепад высоты: 500.0 мм (0.50 м)</div>
+
+        <div style="margin-top:12px;font-size:12px;color:#cbd5e1;line-height:1.5;">
+          <b>Команды AutoCAD (EN / RU / TR):</b><br>
+          • <b>DIST (DI)</b> — Расстояние / Mesafe<br>
+          • <b>DIM (DLI)</b> — Размер / Ölçü<br>
+          • <b>SCALE (SC)</b> — Масштаб / Ölçek<br>
+          • <b>LAYER (LA)</b> — Слои / Katman<br>
+          • <b>PLOT (CTRL+P)</b> — Печать PDF / Yazdır
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🖥️ Full AutoCAD & P&ID Studio (PRO)</h3>
+        <p>Полноэкранный векторный чертёжник: ORTHO 90°, размеры, поворот клапанов, теги КИПиА и экспорт</p>
+        <button type="button" onclick="openCadStudio()" style="width:100%;margin-top:10px;padding:12px;border-radius:10px;border:none;background:linear-gradient(90deg,#2563eb,#0ea5e9);color:#fff;font-weight:bold;font-size:14px;">
+          🚀 Открыть Full CAD Studio (Весь экран)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="cad-studio" style="display:none;position:fixed;inset:0;background:#060911;z-index:9999;flex-direction:column;font-family:sans-serif;">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:#0f172a;border-bottom:1px solid #1e293b;">
+      <div style="color:#38bdf8;font-weight:bold;font-size:13px;">📐 VEPALY CAD STUDIO</div>
+      <div style="display:flex;gap:6px;">
+        <button type="button" onclick="toggleOrtho()" id="btn-ortho" style="padding:5px 9px;border-radius:6px;border:1px solid #10b981;background:#064e3b;color:#34d399;font-size:11px;font-weight:bold;">ORTHO: ON</button>
+        <button type="button" onclick="setCadScalePrompt()" id="btn-cad-scale" style="padding:5px 9px;border-radius:6px;border:1px solid #475569;background:#1e293b;color:#e2e8f0;font-size:11px;">1 клетка = 1.0 м</button>
+        <button type="button" onclick="closeCadStudio()" style="padding:5px 10px;border-radius:6px;border:none;background:#ef4444;color:#fff;font-size:12px;font-weight:bold;">✕</button>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:5px;padding:6px 8px;background:#0b1120;border-bottom:1px solid #1e293b;overflow-x:auto;">
+      <button type="button" onclick="setStudioTool('pipe')" id="st-pipe" style="padding:7px 10px;border-radius:7px;border:1px solid #3b82f6;background:#1e3a8a;color:#fff;font-size:11px;white-space:nowrap;">━ Труба</button>
+      <button type="button" onclick="setStudioTool('signal')" id="st-signal" style="padding:7px 10px;border-radius:7px;border:1px solid #334155;background:#1e293b;color:#cbd5e1;font-size:11px;white-space:nowrap;">┄ Сигнал</button>
+      <button type="button" onclick="setStudioTool('dim')" id="st-dim" style="padding:7px 10px;border-radius:7px;border:1px solid #334155;background:#1e293b;color:#cbd5e1;font-size:11px;white-space:nowrap;">📏 Размер</button>
+      <button type="button" onclick="setStudioTool('inst')" id="st-inst" style="padding:7px 10px;border-radius:7px;border:1px solid #334155;background:#1e293b;color:#cbd5e1;font-size:11px;white-space:nowrap;">⭕ Прибор</button>
+      <button type="button" onclick="setStudioTool('valve')" id="st-valve" style="padding:7px 10px;border-radius:7px;border:1px solid #334155;background:#1e293b;color:#cbd5e1;font-size:11px;white-space:nowrap;">⋈ Клапан</button>
+      <button type="button" onclick="setStudioTool('text')" id="st-text" style="padding:7px 10px;border-radius:7px;border:1px solid #334155;background:#1e293b;color:#cbd5e1;font-size:11px;white-space:nowrap;">🔤 Текст</button>
+    </div>
+
+    <div style="flex:1;position:relative;overflow:hidden;">
+      <canvas id="studio-canvas" style="width:100%;height:100%;display:block;touch-action:none;"></canvas>
+      <div id="cad-cmd-bar" style="position:absolute;bottom:8px;left:8px;right:8px;background:rgba(15,23,42,0.92);border:1px solid #334155;border-radius:8px;padding:6px 10px;color:#38bdf8;font-size:11px;font-family:monospace;">
+        CMD: PIPE — Укажите первую точку на сетке
+      </div>
+    </div>
+
+    <div style="display:flex;gap:6px;padding:8px;background:#0f172a;border-top:1px solid #1e293b;">
+      <button type="button" onclick="studioUndo()" style="flex:1;padding:10px;border-radius:8px;border:1px solid #475569;background:#1e293b;color:#fff;font-size:12px;">↩ Undo</button>
+      <button type="button" onclick="studioStamp()" style="flex:1;padding:10px;border-radius:8px;border:1px solid #f59e0b;background:#451a03;color:#fbbf24;font-size:12px;">📋 Штамп</button>
+      <button type="button" onclick="studioClear()" style="flex:1;padding:10px;border-radius:8px;border:1px solid #ef4444;background:#450a0a;color:#fca5a5;font-size:12px;">🗑 Сброс</button>
+      <button type="button" onclick="studioExport()" style="flex:1.3;padding:10px;border-radius:8px;border:none;background:#10b981;color:#052e16;font-weight:bold;font-size:12px;">💾 PNG Чертёж</button>
     </div>
   </div>
 
   <div class="modal" id="modal">
     <div class="modal-box">
-      <h3 style="color:#fbbf24;margin-top:0;">Unlock Full PRO Access</h3>
-      <p style="font-size:13px;color:#d1d5db;line-height:1.4;">Unlock all trilingual I&C, Nuclear QA/QC, Punch-List phrases & Pt100 diagnostic tools.</p>
-      <button class="btn-copy" onclick="copyId()">📋 Copy My ID: <span id="modal-id"></span></button>
-      <div id="copy-note" style="font-size:11px;color:#6ee7b7;margin-bottom:6px;"></div>
-      <input type="text" id="key-input" placeholder="PASTE KEY: PRO-30-XXXXXX">
-      <div id="err-msg" style="color:#f87171;font-size:12px;margin-bottom:6px;"></div>
+      <h3 style="color:#fbbf24;margin-top:0;">Unlock PRO Access</h3>
+      <p style="font-size:13px;color:#d1d5db;line-height:1.4;">Send your Device ID (<b id="modal-id" style="color:#fbbf24;">MC-0000</b>) to get your personal activation key:</p>
+      <button class="btn-copy" onclick="copyId()">📋 Copy My Device ID</button>
+      <div id="copy-note" style="font-size:11px;color:#34d399;margin-bottom:8px;min-height:14px;"></div>
+      <input type="text" id="key-input" placeholder="PRO-30-XXXXXX">
+      <div id="err-msg" style="color:#f87171;font-size:12px;margin-top:6px;min-height:16px;"></div>
       <div class="btn-row">
-        <button class="btn-cancel" onclick="closeModal()">Close</button>
+        <button class="btn-cancel" onclick="closeModal()">Cancel</button>
         <button class="btn-primary" onclick="activateKey()">Activate</button>
       </div>
     </div>
   </div>
 
-  <script>
-    const SECRET_SALT = "ISHANGULY_ENG_2026_PRO";
+<script>
+const SECRET_SALT = "ISHANGULY_ENG_2026_PRO";
+const MODULES = [
+  {
+    title: "Module 1: Essential Site I&C & Piping (FREE)",
+    desc: "Must-know field terms for daily client walkdowns",
+    free: true,
+    items: [
+      { en: "Pressure Transmitter (PT)", ru: "Датчик давления", tr: "Basınç Transmitteri", note: "Converts process pressure into a 4–20 mA / HART signal." },
+      { en: "Impulse Line & Manifold", ru: "Импульсная трубка и вентильный блок", tr: "İmpuls Hattı ve Manifold", note: "Check for leaks and proper slope before zeroing." },
+      { en: "Loop Check / Continuity Test", ru: "Проверка контура / Прозвонка кабеля", tr: "Çevrim Testi / Süreklilik Testi", note: "Verify signal from field junction box (JB) to DCS." },
+      { en: "Cold Junction Compensation", ru: "Компенсация холодного спая", tr: "Soğuk Nokta Kompanzasyonu", note: "Required for accurate thermocouple (TC) readings." }
+    ]
+  },
+  {
+    title: "Module 2: Punch-List & Client Inspection Phrases (PRO)",
+    desc: "Exact English-Russian-Turkish phrases to pass walkdowns fast",
+    free: false,
+    items: [
+      { en: "Cable gland is not properly tightened / IP rating compromised.", ru: "Кабельный ввод не затянут должным образом / нарушена степень защиты IP.", tr: "Kablo rakoru tam sıkılmamış / IP koruma sınıfı bozulmuş.", note: "Common Category B punch item during MC walkdown." },
+      { en: "Shielding wire must be grounded at one end only (DCS side).", ru: "Экран кабеля должен быть заземлён только с одной стороны (со стороны АСУ ТП).", tr: "Ekranlama teli yalnızca tek uçtan (DCS tarafından) topraklanmalıdır.", note: "Prevents ground loops on analog 4–20 mA signals." },
+      { en: "Tag plate is missing / does not match P&ID.", ru: "Отсутствует бирка прибора / не соответствует схеме P&ID.", tr: "Etiket plakası eksik / P&ID şemasıyla uyuşmuyor.", note: "Must be fixed before signing Mechanical Completion." }
+    ]
+  },
+  {
+    title: "Module 3: Calibration, HART & Fault Finding (PRO)",
+    desc: "Step-by-step troubleshooting when signals fail on site",
+    free: false,
+    items: [
+      { en: "250-Ohm Loop Resistor", ru: "Резистор 250 Ом в токовой петле", tr: "250 Ohm Çevrim Direnci", note: "Mandatory in series when connecting a HART communicator directly to a transmitter." },
+      { en: "3.6 mA / 21.5 mA NAMUR Fault", ru: "Аварийный ток NAMUR NE43 (3.6 / 21.5 мА)", tr: "NAMUR NE43 Arıza Akımı", note: "Indicates sensor burnout or internal electronics failure." },
+      { en: "Zero Trim vs. Sensor Trim", ru: "Коррекция нуля и калибровка сенсора", tr: "Sıfır Ayarı ve Sensör Kalibrasyonu", note: "Always vent pressure to atmosphere before performing Zero Trim." }
+    ]
+  },
+  {
+    title: "Module 4: Nuclear & Power Plant QA/QC & Safety (PRO)",
+    desc: "Nuclear standards, Hold Points, LOTO & documentation",
+    free: false,
+    items: [
+      { en: "Hold Point (H) vs. Witness Point (W)", ru: "Точка остановки (H) и точка освидетельствования (W)", tr: "Durma Noktası (H) ve Tanıklık Noktası (W)", note: "Work CANNOT proceed past a Hold Point without client QA/QC sign-off." },
+      { en: "LOTO (Lockout / Tagout)", ru: "Блокировка и маркировка (LOTO)", tr: "Kilitleme ve Etiketleme (LOTO)", note: "Mandatory energy isolation before opening junction boxes or manifolds." },
+      { en: "Calibration Certificate Traceability", ru: "Прослеживаемость сертификата калибровки", tr: "Kalibrasyon Sertifikası İzlenebilirliği", note: "Fluke/Druck calibrator certificate must be valid on test date." }
+    ]
+  },
+  {
+    title: "Module 5: Control Valves & Actuators (PRO)",
+    desc: "Positioners, Fail-Safe modes & pneumatic air supply",
+    free: false,
+    items: [
+      { en: "Fail-Close (FC) / Air-to-Open (ATO)", ru: "Закрытие при пропадании воздуха (НЗ)", tr: "Hava Kesilince Kapanan (FC)", note: "Spring pushes plug closed if instrument air drops." },
+      { en: "Instrument Air Filter Regulator", ru: "Фильтр-регулятор воздуха КИПиА", tr: "Enstrüman Havası Filtre Regülatörü", note: "Check supply pressure (typically 1.4 to 6 bar) and drain condensate." }
+    ]
+  }
+];
 
-    const MODULES = [
-      {
-        title: "Module 1: Essential Site I&C & Piping (FREE)",
-        desc: "Must-know field terms for daily client walkdowns",
-        free: true,
-        items: [
-          { en: "Pressure Transmitter (PT)", ru: "Датчик давления", tr: "Basınç Transmitteri", note: "Converts process pressure into a 4–20 mA / HART signal." },
-          { en: "Impulse Line & Manifold", ru: "Импульсная трубка и вентильный блок", tr: "İmpuls Hattı ve Manifold", note: "Check for leaks and proper slope before zeroing." },
-          { en: "Loop Check / Continuity Test", ru: "Проверка контура / Прозвонка кабеля", tr: "Çevrim Testi / Süreklilik Testi", note: "Verify signal from field junction box (JB) to DCS." },
-          { en: "Cold Junction Compensation", ru: "Компенсация холодного спая", tr: "Soğuk Nokta Kompanzasyonu", note: "Required for accurate thermocouple (TC) readings." }
-        ]
-      },
-      {
-        title: "Module 2: Punch-List & Client Inspection Phrases (PRO)",
-        desc: "Exact English–Russian–Turkish phrases to pass walkdowns fast",
-        free: false,
-        items: [
-          { en: "Cable gland is not properly tightened / IP rating compromised.", ru: "Кабельный ввод не затянут должным образом / нарушена степень защиты IP.", tr: "Kablo rakoru tam sıkılmamış / IP koruma sınıfı bozulmuş.", note: "Common Category B punch item during MC walkdown." },
-          { en: "Shielding wire must be grounded at one end only (marshalling cabinet).", ru: "Экран кабеля должен быть заземлен только с одной стороны (в кроссовом шкафу).", tr: "Kablo ekranı sadece tek taraftan (marshalling kabininden) topraklanmalıdır.", note: "Prevents ground loops on analog 4–20 mA signals." },
-          { en: "Tag plate is missing / does not match P&ID.", ru: "Отсутствует бирка / не соответствует схеме P&ID.", tr: "Etiket plakası eksik / P&ID şemasıyla uyuşmuyor.", note: "Must be fixed before signing Mechanical Completion." }
-        ]
-      },
-      {
-        title: "Module 3: Calibration, HART & Fault Finding (PRO)",
-        desc: "Step-by-step troubleshooting when signals fail on site",
-        free: false,
-        items: [
-          { en: "250-Ohm Loop Resistor", ru: "Резистор 250 Ом в токовой петле", tr: "250 Ohm Çevrim Direnci", note: "Mandatory in series when connecting a HART communicator directly to a transmitter." },
-          { en: "3.6 mA / 21.5 mA NAMUR Fault", ru: "Аварийный ток NAMUR NE43 (3.6 / 21.5 мА)", tr: "NAMUR NE43 Arıza Akımı", note: "Indicates sensor burnout or internal electronics failure." },
-          { en: "Zero Trim vs. Sensor Trim", ru: "Коррекция нуля и калибровка сенсора", tr: "Sıfır Ayarı ve Sensör Kalibrasyonu", note: "Always vent pressure to atmosphere before performing Zero Trim." }
-        ]
-      },
-      {
-        title: "Module 4: Nuclear & Power Plant QA/QC & Safety (PRO)",
-        desc: "Nuclear standards, Hold Points, LOTO & documentation",
-        free: false,
-        items: [
-          { en: "Hold Point (H) vs. Witness Point (W)", ru: "Точка остановки (H) и точка освидетельствования (W)", tr: "Durma Noktası (H) ve Tanıklık Noktası (W)", note: "Work CANNOT proceed past a Hold Point without client QA/QC sign-off." },
-          { en: "LOTO (Lockout / Tagout)", ru: "Блокировка и маркировка (LOTO)", tr: "Kilitleme ve Etiketleme (LOTO)", note: "Mandatory energy isolation before opening junction boxes or manifolds." },
-          { en: "Calibration Certificate Traceability", ru: "Прослеживаемость сертификата калибровки", tr: "Kalibrasyon Sertifikası İzlenebilirliği", note: "Fluke/Druck calibrator certificate must be valid on test date." }
-        ]
-      },
-      {
-        title: "Module 5: Control Valves & Actuators (PRO)",
-        desc: "Positioners, Fail-Safe modes & pneumatic air supply",
-        free: false,
-        items: [
-          { en: "Fail-Close (FC) / Air-to-Open (ATO)", ru: "Закрытие при пропадании воздуха (НЗ)", tr: "Hava Kesilince Kapanan (FC)", note: "Spring pushes plug closed if instrument air drops." },
-          { en: "Instrument Air Filter Regulator", ru: "Фильтр-регулятор воздуха КИП", tr: "Enstrüman Havası Filtre Regülatörü", note: "Check supply pressure (typically 1.4 to 6 bar) and drain condensate." }
-        ]
-      }
-    ];
+function getDeviceId() {
+  let id = localStorage.getItem("eg_dev_id");
+  if (!id) {
+    id = "MC-" + Math.floor(1000 + Math.random() * 9000);
+    localStorage.setItem("eg_dev_id", id);
+  }
+  return id;
+}
 
-    function getDeviceId() {
-      let id = localStorage.getItem("eg_dev_id");
-      if (!id) {
-        id = "MC-" + Math.floor(1000 + Math.random() * 9000);
-        localStorage.setItem("eg_dev_id", id);
-      }
-      return id;
-    }
+function hashCode(str) {
+  let h = 0;
+  for (let i = 0; i < str.length; i++) {
+    h = ((h << 5) - h) + str.charCodeAt(i);
+    h |= 0;
+  }
+  return Math.abs(h % 900000) + 100000;
+}
 
-    function hashCode(str) {
-      let h = 0;
-      for (let i = 0; i < str.length; i++) {
-        h = ((h << 5) - h) + str.charCodeAt(i);
-        h |= 0;
-      }
-      return Math.abs(h % 900000) + 100000;
-    }
+function isUnlocked() {
+  const exp = localStorage.getItem("eg_exp");
+  if (!exp) return false;
+  if (Date.now() > Number(exp)) {
+    localStorage.removeItem("eg_exp");
+    return false;
+  }
+  return true;
+}
 
-    function isUnlocked() {
-      const exp = localStorage.getItem("eg_exp");
-      if (!exp) return false;
-      if (Date.now() > Number(exp)) {
-        localStorage.removeItem("eg_exp");
-        return false;
-      }
-      return true;
-    }
+function render(filter = "") {
+  const devId = getDeviceId();
+  document.getElementById("my-id").textContent = devId;
+  const mid = document.getElementById("modal-id");
+  if (mid) mid.textContent = devId;
 
-    function render(filter = "") {
-      const devId = getDeviceId();
-      document.getElementById("my-id").textContent = devId;
-      document.getElementById("modal-id").textContent = devId;
+  const unlocked = isUnlocked();
+  const statusEl = document.getElementById("plan-status");
+  if (unlocked) {
+    const daysLeft = Math.ceil((Number(localStorage.getItem("eg_exp")) - Date.now()) / 86400000);
+    statusEl.textContent = daysLeft > 500 ? "PRO Lifetime" : "PRO (" + daysLeft + "d left)";
+    statusEl.style.color = "#6ee7b7";
+    document.getElementById("pt-tag").textContent = "OPEN";
+    document.getElementById("pt-tag").className = "tag-free";
+    document.getElementById("pt100-body").style.display = "block";
+  } else {
+    statusEl.textContent = "Free Preview";
+    statusEl.style.color = "#9ca3af";
+  }
 
-      const unlocked = isUnlocked();
-      const statusEl = document.getElementById("license-status");
-      if (unlocked) {
-        const daysLeft = Math.ceil((Number(localStorage.getItem("eg_exp")) - Date.now()) / 86400000);
-        statusEl.textContent = daysLeft > 500 ? "PRO Owner" : "PRO (" + daysLeft + "d left)";
-        statusEl.style.color = "#6ee7b7";
-        document.getElementById("pt-tag").textContent = "OPEN";
-        document.getElementById("pt-tag").className = "tag-free";
-        document.getElementById("pt100-body").style.display = "block";
-      } else {
-        statusEl.textContent = "Free Preview";
-        statusEl.style.color = "#9ca3af";
-      }
+  const list = document.getElementById("view-guide");
+  list.innerHTML = "";
+  const q = filter.toLowerCase().trim();
 
-      const list = document.getElementById("view-guide");
-      list.innerHTML = "";
-      const q = filter.toLowerCase().trim();
+  MODULES.forEach((m, idx) => {
+    const openAllowed = m.free || unlocked;
+    const matchedItems = q
+      ? m.items.filter(i => (i.en + " " + i.ru + " " + i.tr).toLowerCase().includes(q))
+      : m.items;
 
-      MODULES.forEach((m, idx) => {
-        const openAllowed = m.free || unlocked;
-        const matchedItems = q
-          ? m.items.filter(i => (i.en + i.ru + i.tr + i.note).toLowerCase().includes(q))
-          : m.items;
+    if (q && matchedItems.length === 0) return;
 
-        if (q && matchedItems.length === 0) return;
-
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `
-          <div class="card-top" onclick="toggleMod(${idx}, ${openAllowed})">
-            <div>
-              <h3>${m.title}</h3>
-              <p>${m.desc}</p>
-            </div>
-            <span class="${openAllowed ? 'tag-free' : 'tag-lock'}">${openAllowed ? 'OPEN' : 'LOCKED'}</span>
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <div class="card-top" onclick="toggleBox(${idx}, ${openAllowed})">
+        <div>
+          <h3>${m.title}</h3>
+          <p>${m.desc}</p>
+        </div>
+        <span class="${openAllowed ? 'tag-free' : 'tag-lock'}">${openAllowed ? 'OPEN' : 'PRO LOCK'}</span>
+      </div>
+      <div class="content-box" id="box-${idx}" style="display:${q ? 'block' : 'none'}">
+        ${matchedItems.map(i => `
+          <div class="term-row">
+            <span class="lang-line"><b style="color:#60a5fa;">EN:</b> ${i.en}</span>
+            <span class="lang-line"><b style="color:#34d399;">RU:</b> ${i.ru}</span>
+            <span class="lang-line"><b style="color:#fbbf24;">TR:</b> ${i.tr}</span>
+            <span style="font-size:11px;color:#9ca3af;">💡 ${i.note}</span>
           </div>
-          <div class="content-box" id="box-${idx}" style="display:${(q && openAllowed) ? 'block' : 'none'}">
-            ${matchedItems.map(i => `
-              <div class="term-row">
-                <span class="lang-line">🇬🇧 <strong>${i.en}</strong></span>
-                <span class="lang-line">🇷🇺 ${i.ru}</span>
-                <span class="lang-line">🇹🇷 ${i.tr}</span>
-                <span style="color:#9ca3af;font-size:12px;">💡 ${i.note}</span>
-              </div>
-            `).join("")}
-          </div>
-        `;
-        list.appendChild(card);
+        `).join("")}
+      </div>
+    `;
+    list.appendChild(card);
+  });
+}
+
+function toggleBox(idx, allowed) {
+  if (!allowed) { openModal(); return; }
+  const b = document.getElementById("box-" + idx);
+  b.style.display = b.style.display === "block" ? "none" : "block";
+}
+
+function filterTerms() {
+  render(document.getElementById("search").value);
+}
+
+function switchTab(tab) {
+  document.getElementById("view-guide").style.display = tab === "guide" ? "block" : "none";
+  document.getElementById("view-calc").style.display = tab === "calc" ? "block" : "none";
+  document.getElementById("tab-guide").className = tab === "guide" ? "tab active" : "tab";
+  document.getElementById("tab-calc").className = tab === "calc" ? "tab active" : "tab";
+}
+
+function calcLoop() {
+  const lrv = parseFloat(document.getElementById("lrv").value) || 0;
+  const urv = parseFloat(document.getElementById("urv").value) || 100;
+  const ma = parseFloat(document.getElementById("ma-in").value) || 4;
+  const pct = ((ma - 4) / 16) * 100;
+  const val = lrv + ((ma - 4) / 16) * (urv - lrv);
+  document.getElementById("loop-out").textContent = pct.toFixed(1) + "% | Value: " + val.toFixed(2);
+}
+
+function calcPt100() {
+  const t = parseFloat(document.getElementById("pt-temp").value) || 0;
+  const r = 100 * (1 + 0.0039083 * t - 0.0000005775 * t * t);
+  document.getElementById("pt-out").textContent = r.toFixed(2) + " Ω";
+}
+
+function calcCad() {
+  const mm = parseFloat(document.getElementById("cad-mm").value) || 0;
+  const scale = parseFloat(document.getElementById("cad-scale").value) || 100;
+  const realMeters = (mm * scale) / 1000;
+  document.getElementById("cad-out").textContent = "Реальная длина: " + realMeters.toFixed(2) + " м";
+
+  const lenM = parseFloat(document.getElementById("slope-m").value) || 0;
+  const ratio = parseFloat(document.getElementById("slope-ratio").value) || 10;
+  const dropMm = (lenM * 1000) / ratio;
+  document.getElementById("slope-out").textContent = "Перепад высоты: " + dropMm.toFixed(1) + " мм (" + (dropMm / 1000).toFixed(2) + " м)";
+}
+
+function checkProCalc() {
+  if (!isUnlocked()) openModal();
+}
+
+function copyId() {
+  const id = getDeviceId();
+  if (navigator.clipboard) navigator.clipboard.writeText(id);
+  document.getElementById("copy-note").textContent = "Copied: " + id;
+}
+
+function openModal() {
+  document.getElementById("err-msg").textContent = "";
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function activateKey() {
+  const raw = document.getElementById("key-input").value.trim().toUpperCase();
+  const parts = raw.split("-");
+  if (parts.length !== 3 || parts[0] !== "PRO") {
+    document.getElementById("err-msg").textContent = "Invalid key format.";
+    return;
+  }
+  const days = parseInt(parts[1], 10);
+  const sig = parts[2];
+  const devId = getDeviceId();
+  const expected = String(hashCode(devId + "::" + days + "::" + SECRET_SALT));
+  if (sig !== expected || isNaN(days) || days <= 0) {
+    document.getElementById("err-msg").textContent = "Key does not match this Device ID.";
+    return;
+  }
+  localStorage.setItem("eg_exp", String(Date.now() + days * 86400000));
+  closeModal();
+  render(document.getElementById("search").value);
+}
+
+let stTool = "pipe";
+let stOrtho = true;
+let stGridMeters = 1.0;
+let stItems = [];
+let stStart = null;
+let stStampData = null;
+
+function openCadStudio() {
+  document.getElementById("cad-studio").style.display = "flex";
+  resizeStudioCanvas();
+  drawStudio();
+}
+
+function closeCadStudio() {
+  document.getElementById("cad-studio").style.display = "none";
+}
+
+function resizeStudioCanvas() {
+  const c = document.getElementById("studio-canvas");
+  if (!c) return;
+  c.width = c.parentElement.clientWidth;
+  c.height = c.parentElement.clientHeight;
+}
+
+function toggleOrtho() {
+  stOrtho = !stOrtho;
+  const btn = document.getElementById("btn-ortho");
+  btn.textContent = stOrtho ? "ORTHO: ON" : "ORTHO: OFF";
+  btn.style.background = stOrtho ? "#064e3b" : "#1e293b";
+  btn.style.borderColor = stOrtho ? "#10b981" : "#475569";
+  btn.style.color = stOrtho ? "#34d399" : "#94a3b8";
+}
+
+function setCadScalePrompt() {
+  const val = prompt("Сколько метров в 1 клетке сетки? (например: 0.5, 1, 2, 5):", stGridMeters);
+  const num = parseFloat(val);
+  if (num > 0) {
+    stGridMeters = num;
+    document.getElementById("btn-cad-scale").textContent = "1 клетка = " + stGridMeters + " м";
+    drawStudio();
+  }
+}
+
+function setStudioTool(t) {
+  stTool = t;
+  stStart = null;
+  ["pipe", "signal", "dim", "inst", "valve", "text"].forEach(id => {
+    const b = document.getElementById("st-" + id);
+    if (b) {
+      b.style.background = (id === t) ? "#1e3a8a" : "#1e293b";
+      b.style.borderColor = (id === t) ? "#3b82f6" : "#334155";
+      b.style.color = (id === t) ? "#fff" : "#cbd5e1";
+    }
+  });
+  const hints = {
+    pipe: "CMD: PIPE — Коснитесь начальной и конечной точки трубы",
+    signal: "CMD: SIGNAL — Пунктирная линия кабеля 4-20 mA / импульсной линии",
+    dim: "CMD: DIMLINEAR — Укажите 2 точки для автоматического замера в метрах",
+    inst: "CMD: INSERT_INST — Коснитесь точки для установки прибора (PT, TT, FT, LT)",
+    valve: "CMD: INSERT_VALVE — Коснитесь точки для установки арматуры (XV, FCV, PSV)",
+    text: "CMD: MTEXT — Коснитесь места для добавления надписи / отметки"
+  };
+  document.getElementById("cad-cmd-bar").textContent = hints[t] || "";
+  drawStudio();
+}
+
+function drawStudio() {
+  const c = document.getElementById("studio-canvas");
+  if (!c) return;
+  const ctx = c.getContext("2d");
+  const step = 25;
+
+  ctx.fillStyle = "#060911";
+  ctx.fillRect(0, 0, c.width, c.height);
+
+  for (let x = 0; x <= c.width; x += step) {
+    ctx.strokeStyle = (x % 100 === 0) ? "#1e293b" : "#0f172a";
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, c.height); ctx.stroke();
+  }
+  for (let y = 0; y <= c.height; y += step) {
+    ctx.strokeStyle = (y % 100 === 0) ? "#1e293b" : "#0f172a";
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(c.width, y); ctx.stroke();
+  }
+
+  stItems.forEach(it => {
+    if (it.type === "pipe") {
+      ctx.save();
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(it.x1, it.y1); ctx.lineTo(it.x2, it.y2); ctx.stroke();
+      ctx.restore();
+    } else if (it.type === "signal") {
+      ctx.save();
+      ctx.strokeStyle = "#facc15";
+      ctx.lineWidth = 2;
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath(); ctx.moveTo(it.x1, it.y1); ctx.lineTo(it.x2, it.y2); ctx.stroke();
+      ctx.restore();
+    } else if (it.type === "dim") {
+      ctx.save();
+      ctx.strokeStyle = "#f43f5e";
+      ctx.fillStyle = "#fb7185";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(it.x1, it.y1); ctx.lineTo(it.x2, it.y2); ctx.stroke();
+      [[it.x1, it.y1], [it.x2, it.y2]].forEach(pt => {
+        ctx.beginPath(); ctx.arc(pt[0], pt[1], 3, 0, Math.PI * 2); ctx.fill();
       });
+      const distPx = Math.hypot(it.x2 - it.x1, it.y2 - it.y1);
+      const meters = ((distPx / step) * stGridMeters).toFixed(2) + " м";
+      ctx.font = "bold 12px monospace";
+      ctx.textAlign = "center";
+      ctx.fillText(meters, (it.x1 + it.x2) / 2, (it.y1 + it.y2) / 2 - 8);
+      ctx.restore();
+    } else if (it.type === "inst") {
+      ctx.save();
+      ctx.fillStyle = "#060911";
+      ctx.strokeStyle = "#10b981";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.arc(it.x, it.y, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(it.x - 16, it.y); ctx.lineTo(it.x + 16, it.y); ctx.stroke();
+      ctx.fillStyle = "#34d399";
+      ctx.font = "bold 10px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(it.tag, it.x, it.y - 3);
+      ctx.fillStyle = "#a7f3d0";
+      ctx.font = "9px monospace";
+      ctx.fillText(it.num, it.x, it.y + 11);
+      ctx.restore();
+    } else if (it.type === "valve") {
+      ctx.save();
+      ctx.translate(it.x, it.y);
+      if (it.vert) ctx.rotate(Math.PI / 2);
+      ctx.fillStyle = "#060911";
+      ctx.strokeStyle = "#f59e0b";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(-12, -8);
+      ctx.lineTo(12, 8);
+      ctx.lineTo(12, -8);
+      ctx.lineTo(-12, 8);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      if (it.vert) ctx.rotate(-Math.PI / 2);
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = "bold 10px sans-serif";
+      ctx.textAlign = it.vert ? "left" : "center";
+      ctx.fillText(it.tag, it.vert ? 13 : 0, it.vert ? 4 : -12);
+      ctx.restore();
+    } else if (it.type === "text") {
+      ctx.save();
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "bold 12px sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(it.label, it.x, it.y);
+      ctx.restore();
     }
+  });
 
-    function toggleMod(idx, allowed) {
-      if (!allowed) { openModal(); return; }
-      const box = document.getElementById("box-" + idx);
-      box.style.display = box.style.display === "block" ? "none" : "block";
-    }
+  if (stStart) {
+    ctx.fillStyle = "#facc15";
+    ctx.beginPath(); ctx.arc(stStart.x, stStart.y, 5, 0, Math.PI * 2); ctx.fill();
+  }
 
-    function filterTerms() {
-      render(document.getElementById("search").value);
-    }
+  if (stStampData) {
+    const w = 210, h = 54;
+    const sx = c.width - w - 10, sy = c.height - h - 46;
+    ctx.fillStyle = "rgba(15,23,42,0.95)";
+    ctx.strokeStyle = "#38bdf8";
+    ctx.lineWidth = 1.5;
+    ctx.fillRect(sx, sy, w, h);
+    ctx.strokeRect(sx, sy, w, h);
+    ctx.fillStyle = "#38bdf8";
+    ctx.font = "bold 10px monospace";
+    ctx.textAlign = "left";
+    ctx.fillText("PROJECT: " + stStampData.proj, sx + 8, sy + 16);
+    ctx.fillStyle = "#e2e8f0";
+    ctx.fillText("DWG NO:  " + stStampData.dwg, sx + 8, sy + 31);
+    ctx.fillStyle = "#94a3b8";
+    ctx.fillText("ENG:     " + stStampData.eng, sx + 8, sy + 46);
+  }
+}
 
-    function switchTab(tab) {
-      document.getElementById("view-guide").style.display = tab === "guide" ? "block" : "none";
-      document.getElementById("view-calc").style.display = tab === "calc" ? "block" : "none";
-      document.getElementById("tab-guide").className = tab === "guide" ? "tab active" : "tab";
-      document.getElementById("tab-calc").className = tab === "calc" ? "tab active" : "tab";
-    }
+function studioUndo() {
+  if (stStart) { stStart = null; } else { stItems.pop(); }
+  drawStudio();
+}
 
-    function calcLoop() {
-      const lrv = parseFloat(document.getElementById("lrv").value) || 0;
-      const urv = parseFloat(document.getElementById("urv").value) || 100;
-      const ma = parseFloat(document.getElementById("ma-in").value) || 4;
-      const pct = ((ma - 4) / 16) * 100;
-      const val = lrv + ((ma - 4) / 16) * (urv - lrv);
-      document.getElementById("loop-out").textContent = pct.toFixed(1) + "%  |  Value: " + val.toFixed(2);
-    }
+function studioClear() {
+  stItems = [];
+  stStart = null;
+  stStampData = null;
+  drawStudio();
+}
 
-    function calcPt100() {
-      const t = parseFloat(document.getElementById("temp-in").value) || 0;
-      const r = 100 * (1 + 0.0039083 * t - 0.0000005775 * t * t);
-      document.getElementById("pt-out").textContent = r.toFixed(2) + " Ω (IEC 60751 Standard)";
-    }
+function studioStamp() {
+  const proj = prompt("Название объекта / установки:", "UNIT-22 GAS PLANT") || "FIELD SITE";
+  const dwg = prompt("Номер чертежа / P&ID:", "PID-2201-REV.A") || "SKETCH-01";
+  const eng = prompt("Исполнитель (ФИО / Должность):", "I&C LEAD ENG") || "ENGINEER";
+  stStampData = { proj, dwg, eng };
+  drawStudio();
+}
 
-    function checkProCalc() {
-      if (!isUnlocked()) openModal();
-    }
+function studioExport() {
+  const c = document.getElementById("studio-canvas");
+  const link = document.createElement("a");
+  link.download = "Vepaly_CAD_Drawing.png";
+  link.href = c.toDataURL("image/png");
+  link.click();
+}
 
-    function copyId() {
-      const id = getDeviceId();
-      if (navigator.clipboard) navigator.clipboard.writeText(id);
-      document.getElementById("copy-note").textContent = "Copied " + id + "! Send it to get your key.";
-    }
+(function initStudio() {
+  const c = document.getElementById("studio-canvas");
+  if (!c) return;
+  const step = 25;
+  c.addEventListener("pointerdown", function(e) {
+    const rect = c.getBoundingClientRect();
+    let x = Math.round((e.clientX - rect.left) / step) * step;
+    let y = Math.round((e.clientY - rect.top) / step) * step;
 
-    function openModal() {
-      document.getElementById("err-msg").textContent = "";
-      document.getElementById("copy-note").textContent = "";
-      document.getElementById("modal").style.display = "flex";
-    }
-
-    function closeModal() {
-      document.getElementById("modal").style.display = "none";
-    }
-
-    function activateKey() {
-      const devId = getDeviceId();
-      const input = document.getElementById("key-input").value.trim().toUpperCase();
-      const parts = input.split("-");
-      if (parts.length !== 3 || parts[0] !== "PRO") {
-        document.getElementById("err-msg").textContent = "Invalid key format.";
-        return;
+    if (stTool === "pipe" || stTool === "signal" || stTool === "dim") {
+      if (!stStart) {
+        stStart = { x, y };
+        document.getElementById("cad-cmd-bar").textContent = "Точка 1 задана (" + x + "," + y + ") — укажите конечную точку";
+      } else {
+        if (stOrtho) {
+          if (Math.abs(x - stStart.x) >= Math.abs(y - stStart.y)) { y = stStart.y; }
+          else { x = stStart.x; }
+        }
+        stItems.push({ type: stTool, x1: stStart.x, y1: stStart.y, x2: x, y2: y });
+        const distM = ((Math.hypot(x - stStart.x, y - stStart.y) / step) * stGridMeters).toFixed(2);
+        document.getElementById("cad-cmd-bar").textContent = "Готово! Длина отрезка: " + distM + " м";
+        stStart = null;
       }
-      const days = parts[1];
-      const expectedSig = String(hashCode(devId + "::" + days + "::" + SECRET_SALT));
-      if (parts[2] !== expectedSig) {
-        document.getElementById("err-msg").textContent = "Key does not match this Device ID.";
-        return;
-      }
-      localStorage.setItem("eg_exp", String(Date.now() + Number(days) * 86400000));
-      closeModal();
-      render();
+    } else if (stTool === "inst") {
+      const tag = (prompt("Код прибора (PT, TT, FT, LT, PDT):", "PT") || "PT").toUpperCase();
+      const num = prompt("Номер позиции (Tag No):", "1001") || "1001";
+      stItems.push({ type: "inst", x, y, tag, num });
+    } else if (stTool === "valve") {
+      const tag = (prompt("Тип арматуры (XV, FCV, PSV, PCV, HV):", "XV") || "XV").toUpperCase();
+      const dir = (prompt("Положение: Г (горизонтально) или В (вертикально):", "Г") || "Г").toUpperCase();
+      const vert = (dir === "В" || dir === "V");
+      stItems.push({ type: "valve", x, y, tag, vert });
+    } else if (stTool === "text") {
+      const label = prompt("Введите текст / отметку (например: EL +4.500, DN100):", "EL +3.200");
+      if (label) stItems.push({ type: "text", x, y, label });
     }
+    drawStudio();
+  });
+})();
 
-    render();
-  </script>
+render();
+</script>
 </body>
 </html>
