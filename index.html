@@ -629,15 +629,16 @@ function drawTaskMap() {
   });
 }
 
-(function initTaskMap() {
+function initTaskMap() {
   const c = document.getElementById("task-map-canvas");
   if (!c) return;
-  c.addEventListener("pointerdown", function(e) {
+  c.addEventListener("pointerdown", async function(e) {
     const rect = c.getBoundingClientRect();
     const x = (e.clientX - rect.left) * (c.width / rect.width);
     const y = (e.clientY - rect.top) * (c.height / rect.height);
     if (mapMode === "pin") {
-      const label = prompt("Название задания в этой точке:", "Монтаж PT-101") || "Задание";
+      const label = await customPrompt("Название задания в этой точке:", "Монтаж PT-101");
+      if (!label) return;
       mapItems.push({ type: "pin", x, y, label });
     } else {
       if (!mapLineStart) { mapLineStart = { x, y }; }
@@ -646,7 +647,8 @@ function drawTaskMap() {
     drawTaskMap();
   });
   drawTaskMap();
-})();
+}
+
 
 function undoTaskMap() { mapItems.pop(); drawTaskMap(); }
 function clearTaskMap() { mapItems = []; mapBgImg = null; drawTaskMap(); }

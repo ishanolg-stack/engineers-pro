@@ -1,4 +1,4 @@
-const CACHE_NAME = 'field-pro-v4';
+const CACHE_NAME = 'field-pro-v6';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (e) => {
