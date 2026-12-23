@@ -1,4 +1,4 @@
-const CACHE_NAME = 'field-pro-v1';
+const CACHE_NAME = 'field-pro-v2';
 const ASSETS = [
   './',
   './index.html', 
