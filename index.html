@@ -278,6 +278,15 @@
       <button type="button" onclick="setStudioTool('valve')" id="st-valve" style="padding:7px 10px;border-radius:7px;border:1px solid #334155;background:#1e293b;color:#cbd5e1;font-size:11px;white-space:nowrap;">⋈ Клапан</button>
       <button type="button" onclick="setStudioTool('text')" id="st-text" style="padding:7px 10px;border-radius:7px;border:1px solid #334155;background:#1e293b;color:#cbd5e1;font-size:11px;white-space:nowrap;">🔤 Текст</button>
     </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 8px;background:#0d1117;border-bottom:1px solid #30363d;flex-wrap:wrap;font-size:12px;">
+    <div style="display:flex;gap:4px;">
+      <button type="button" onclick="quickCadTag('PT')" style="background:#1f6feb;color:#fff;border:none;border-radius:4px;padding:4px 8px;font-weight:bold;">+PT</button>
+      <button type="button" onclick="quickCadTag('TT')" style="background:#1f6feb;color:#fff;border:none;border-radius:4px;padding:4px 8px;font-weight:bold;">+TT</button>
+      <button type="button" onclick="quickCadTag('FT')" style="background:#1f6feb;color:#fff;border:none;border-radius:4px;padding:4px 8px;font-weight:bold;">+FT</button>
+      <button type="button" onclick="quickCadTag('SOV')" style="background:#8957e5;color:#fff;border:none;border-radius:4px;padding:4px 8px;font-weight:bold;">+SOV</button>
+    </div>
+    <div id="cad-bom-stats" style="color:#58a6ff;font-weight:bold;">📊 Труба: 0.0 м | Приборы: 0 | Клапаны: 0</div>
+  </div>
 
     <div style="flex:1;position:relative;overflow:hidden;">
       <canvas id="studio-canvas" style="width:100%;height:100%;display:block;touch-action:none;"></canvas>
@@ -310,8 +319,44 @@
       </div>
     </div>
   </div>
+<div class="modal" id="prompt-modal" style="z-index:99999;">
+  <div class="modal-box">
+    <h3 id="prompt-title" style="color:#38bdf8;margin-top:0;font-size:16px;">Введите значение:</h3>
+    <input type="text" id="prompt-input" style="width:100%;box-sizing:border-box;padding:10px;margin:10px 0 14px 0;background:#0f172a;border:1px solid #334155;border-radius:6px;color:#fff;font-size:15px;">
+    <div class="btn-row">
+      <button type="button" class="btn-cancel" id="prompt-cancel">Cancel</button>
+      <button type="button" class="btn-primary" id="prompt-ok">OK</button>
+    </div>
+  </div>
+</div>
 
 <script>
+  function customPrompt(title, defaultVal = "") {
+  return new Promise((resolve) => {
+    const modal = document.getElementById('prompt-modal');
+    const titleEl = document.getElementById('prompt-title');
+    const inputEl = document.getElementById('prompt-input');
+    const okBtn = document.getElementById('prompt-ok');
+    const cancelBtn = document.getElementById('prompt-cancel');
+
+    titleEl.textContent = title;
+    inputEl.value = defaultVal;
+    modal.style.display = 'flex';
+    inputEl.focus();
+    inputEl.select();
+
+    const close = (val) => {
+      modal.style.display = 'none';
+      okBtn.onclick = null;
+      cancelBtn.onclick = null;
+      resolve(val);
+    };
+
+    okBtn.onclick = () => close(inputEl.value.trim() || null);
+    cancelBtn.onclick = () => close(null);
+  });
+}
+
 const SECRET_SALT = "ISHANGULY_ENG_2026_PRO";
 const MODULES = [
   {
@@ -709,8 +754,10 @@ function toggleOrtho() {
   btn.style.color = stOrtho ? "#34d399" : "#94a3b8";
 }
 
-function setCadScalePrompt() {
-  const val = prompt("Сколько метров в 1 клетке сетки? (например: 0.5, 1, 2, 5):", stGridMeters);
+async function setCadScalePrompt() {
+  const val = await customPrompt("Сколько метров в 1 клетке?", stGridMeters);
+
+
   const num = parseFloat(val);
   if (num > 0) {
     stGridMeters = num;
@@ -805,28 +852,41 @@ function drawStudio() {
     ctx.fillStyle = "#facc15";
     ctx.beginPath(); ctx.arc(stStart.x, stStart.y, 5, 0, Math.PI * 2); ctx.fill();
   }
-
   if (stStampData) {
     const w = 210, h = 54;
-    const sx = c.width - w - 10, sy = c.height - h - 46;
-    ctx.fillStyle = "rgba(15,23,42,0.95)"; ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 1.5;
+    const sx = c.width - w - 10, sy = c.height - h - 10;
+    ctx.fillStyle = "rgba(15,23,42,0.95)"; ctx.strokeStyle = "#38bdf8";
     ctx.fillRect(sx, sy, w, h); ctx.strokeRect(sx, sy, w, h);
-    ctx.fillStyle = "#38bdf8"; ctx.font = "bold 10px monospace"; ctx.textAlign = "left";
+    ctx.fillStyle = "#38bdf8"; ctx.font = "bold 11px sans-serif";
     ctx.fillText("PROJECT: " + stStampData.proj, sx + 8, sy + 16);
-    ctx.fillStyle = "#e2e8f0"; ctx.fillText("DWG NO:  " + stStampData.dwg, sx + 8, sy + 31);
-    ctx.fillStyle = "#94a3b8"; ctx.fillText("ENG:     " + stStampData.eng, sx + 8, sy + 46);
+    ctx.fillStyle = "#e2e8f0"; ctx.fillText("DWG: " + stStampData.dwg, sx + 8, sy + 32);
+    ctx.fillStyle = "#94a3b8"; ctx.fillText("ENG: " + stStampData.eng, sx + 8, sy + 46);
   }
+
+  let pipeMeters = 0, instCount = 0, valveCount = 0;
+  stItems.forEach(it => {
+    if (it.type === "pipe") pipeMeters += (Math.hypot(it.x2 - it.x1, it.y2 - it.y1) / 25) * stGridMeters;
+    else if (it.type === "inst") instCount++;
+    else if (it.type === "valve") valveCount++;
+  });
+  const bomEl = document.getElementById("cad-bom-stats");
+  if (bomEl) bomEl.textContent = `📊 Труба: ${pipeMeters.toFixed(1)} м | Приборы: ${instCount} | Клапаны: ${valveCount}`;
 }
 
 function studioUndo() { if (stStart) { stStart = null; } else { stItems.pop(); } drawStudio(); }
+
+  
+  
 function studioClear() { stItems = []; stStart = null; stStampData = null; drawStudio(); }
-function studioStamp() {
-  const proj = prompt("Название объекта / установки:", "UNIT-22 GAS PLANT") || "FIELD SITE";
-  const dwg = prompt("Номер чертежа / P&ID:", "PID-2201-REV.A") || "SKETCH-01";
-  const eng = prompt("Исполнитель (ФИО / Должность):", "I&C LEAD ENG") || "ENGINEER";
-  stStampData = { proj, dwg, eng };
+async function studioStamp() {
+  const proj = await customPrompt("Название объекта / установки:", "Unit-100 / Skid");
+  if (!proj) return;
+  const dwg = await customPrompt("Номер чертежа / P&ID:", "PID-101-A");
+  const eng = await customPrompt("Исполнитель (ФИО / Должность):", "MC Engineer");
+  stStampData = { proj, dwg: dwg || "-", eng: eng || "-" };
   drawStudio();
 }
+
 function studioExport() {
   const link = document.createElement("a");
   link.download = "Vepaly_CAD_Drawing.png";
@@ -834,11 +894,20 @@ function studioExport() {
   link.click();
 }
 
+let quickPresetTag = null;
+let quickCounters = { PT: 101, TT: 101, FT: 101, SOV: 101 };
+function quickCadTag(code) {
+  quickPresetTag = code;
+  setStudioTool("inst");
+  const bar = document.getElementById("cad-cmd-bar");
+  if (bar) bar.textContent = `CMD: QUICK [${code}-${quickCounters[code]}] — Нажмите на сетку`;
+}
+
 (function initStudio() {
   const c = document.getElementById("studio-canvas");
   if (!c) return;
   const step = 25;
-  c.addEventListener("pointerdown", function(e) {
+  c.addEventListener("pointerdown", async function(e) {
     const rect = c.getBoundingClientRect();
     let x = Math.round((e.clientX - rect.left) / step) * step;
     let y = Math.round((e.clientY - rect.top) / step) * step;
@@ -846,33 +915,44 @@ function studioExport() {
     if (stTool === "pipe" || stTool === "signal" || stTool === "dim") {
       if (!stStart) {
         stStart = { x, y };
-        document.getElementById("cad-cmd-bar").textContent = "Точка 1 задана (" + x + "," + y + ") — укажите конечную точку";
+        document.getElementById("cad-cmd-bar").textContent = "CMD: Укажите вторую точку...";
       } else {
         if (stOrtho) {
-          if (Math.abs(x - stStart.x) >= Math.abs(y - stStart.y)) { y = stStart.y; }
-          else { x = stStart.x; }
+          if (Math.abs(x - stStart.x) >= Math.abs(y - stStart.y)) y = stStart.y;
+          else x = stStart.x;
         }
         stItems.push({ type: stTool, x1: stStart.x, y1: stStart.y, x2: x, y2: y });
         const distM = ((Math.hypot(x - stStart.x, y - stStart.y) / step) * stGridMeters).toFixed(2);
-        document.getElementById("cad-cmd-bar").textContent = "Готово! Длина отрезка: " + distM + " м";
+        document.getElementById("cad-cmd-bar").textContent = `CMD: Готово (${distM} м) — Укажите следующую точку`;
         stStart = null;
       }
     } else if (stTool === "inst") {
-      const tag = (prompt("Код прибора (PT, TT, FT, LT, PDT):", "PT") || "PT").toUpperCase();
-      const num = prompt("Номер позиции (Tag No):", "1001") || "1001";
-      stItems.push({ type: "inst", x, y, tag, num });
+      let tag, num;
+      if (quickPresetTag) {
+        tag = quickPresetTag;
+        num = String(quickCounters[tag]++);
+        quickPresetTag = null;
+      } else {
+        tag = await customPrompt("Код прибора (PT, TT, FT, LT):", "PT");
+        if (!tag) return;
+        num = await customPrompt("Номер позиции (Tag №):", "101");
+      }
+      stItems.push({ type: "inst", x, y, tag: tag.toUpperCase(), num: num || "101" });
     } else if (stTool === "valve") {
-      const tag = (prompt("Тип арматуры (XV, FCV, PSV, PCV, HV):", "XV") || "XV").toUpperCase();
-            const dir = (prompt("Положение: Г (горизонтально) или В (вертикально):", "Г") || "Г").toUpperCase();
-      const vert = (dir === "В" || dir === "V");
-      stItems.push({ type: "valve", x, y, tag, vert });
+      const tag = await customPrompt("Тип арматуры (XV, PCV, SOV, BV):", "XV");
+      if (!tag) return;
+      const dir = await customPrompt("Положение: Г (гориз.) или В (верт.):", "Г");
+      const d = (dir || "Г").toUpperCase();
+      const vert = (d === "В" || d === "V");
+      stItems.push({ type: "valve", x, y, tag: tag.toUpperCase(), vert });
     } else if (stTool === "text") {
-      const label = prompt("Введите текст / отметку (например: EL +4.500, DN100):", "EL +3.200");
+      const label = await customPrompt("Введите текст / примечание:", "");
       if (label) stItems.push({ type: "text", x, y, label });
     }
     drawStudio();
   });
 })();
+
 let appLang = localStorage.getItem("eg_lang") || "ru";
 
 const UI_TEXT = {
@@ -973,7 +1053,17 @@ render();
   }
 </script>
 
+<div id="taskModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:9999; align-items:center; justify-content:center; padding:16px;">
+  <div style="background:#161b22; border:1px solid #30363d; border-radius:12px; padding:20px; width:100%; max-width:360px; color:#f0f6fc; font-family:sans-serif;">
+    <h3 style="margin:0 0 12px 0; font-size:16px;">Название задания в этой точке:</h3>
+    <input id="taskInput" type="text" value="Монтаж PT-101" style="width:100%; box-sizing:border-box; padding:10px; background:#0d1117; border:1px solid #30363d; border-radius:6px; color:#fff; font-size:15px; margin-bottom:16px; outline:none;">
+    <div style="display:flex; justify-content:flex-end; gap:10px;">
+      <button id="taskCancel" style="background:transparent; border:1px solid #30363d; color:#8b949e; padding:8px 16px; border-radius:6px; font-size:14px;">Cancel</button>
+      <button id="taskOk" style="background:#238636; border:none; color:#fff; padding:8px 16px; border-radius:6px; font-size:14px; font-weight:bold;">OK</button>
+    </div>
+  </div>
+</div>
 
 
 </body>
-</html>
+</html> 
