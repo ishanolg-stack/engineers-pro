@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Engineer's Pro Field Suite — EN / RU / TR</title>
+  <link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#0f172a">
+
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { background: #07090e; color: #f3f4f6; margin: 0; padding: 14px; }
@@ -16,8 +19,8 @@
     .dev-id { color: #fbbf24; font-weight: 800; font-family: monospace; }
     .unlock-btn { background: #fbbf24; color: #111827; border: none; padding: 8px 13px; border-radius: 8px; font-weight: 800; font-size: 12px; cursor: pointer; }
     .search-box { width: 100%; padding: 13px 14px; border-radius: 12px; border: 1px solid #374151; background: #111827; color: #fff; font-size: 14px; margin-bottom: 12px; outline: none; }
-    .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
-    .tab { flex: 1; padding: 10px; border-radius: 10px; border: 1px solid #1f2937; background: #111827; color: #9ca3af; font-weight: 700; font-size: 12px; cursor: pointer; text-align: center; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+    .tab { flex: 1; padding: 10px 6px; border-radius: 10px; border: 1px solid #1f2937; background: #111827; color: #9ca3af; font-weight: 700; font-size: 12px; cursor: pointer; text-align: center; }
     .tab.active { background: #2563eb; color: #fff; border-color: #3b82f6; }
     .card { background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 14px; margin-bottom: 10px; }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; cursor: pointer; }
@@ -43,9 +46,14 @@
 <body>
   <div class="container">
     <div class="header">
-      <div class="badge">I&C • EPC • POWER & NUCLEAR SITE SUITE</div>
+      <div class="badge">I&amp;C • EPC • POWER &amp; NUCLEAR SITE SUITE</div>
       <h1>Engineer's Field Pro</h1>
-      <p class="sub">Instant EN / RU / TR Dictionary • Live 4–20 mA Calculators • Punch-List & QA/QC</p>
+      <p class="sub">EN / RU / TR Dictionary • 4–20 mA &amp; CAD Studio • Site Tasks &amp; Crew</p>
+    </div>
+    <div style="display:flex;gap:6px;margin-bottom:10px;">
+      <button type="button" onclick="setAppLang('ru')" id="lang-ru" style="flex:1;padding:7px;border-radius:8px;border:1px solid #3b82f6;background:#1e3a8a;color:#fff;font-weight:700;font-size:12px;">🇷🇺 RU</button>
+      <button type="button" onclick="setAppLang('en')" id="lang-en" style="flex:1;padding:7px;border-radius:8px;border:1px solid #1f2937;background:#111827;color:#9ca3af;font-weight:700;font-size:12px;">🇬🇧 EN</button>
+      <button type="button" onclick="setAppLang('tr')" id="lang-tr" style="flex:1;padding:7px;border-radius:8px;border:1px solid #1f2937;background:#111827;color:#9ca3af;font-weight:700;font-size:12px;">🇹🇷 TR</button>
     </div>
 
     <div class="status-bar">
@@ -56,16 +64,27 @@
     <input type="text" class="search-box" id="search" placeholder="🔍 Search any term in EN, RU, or TR..." oninput="filterTerms()">
 
     <div class="tabs">
-      <div class="tab active" id="tab-guide" onclick="switchTab('guide')">📚 Field Modules</div>
-      <div class="tab" id="tab-calc" onclick="switchTab('calc')">🧮 4–20 mA & Pt100 Tools</div>
+      <div class="tab active" id="tab-guide" onclick="switchTab('guide')">📚 Словарь</div>
+      <div class="tab" id="tab-calc" onclick="switchTab('calc')">🧮 4–20 &amp; CAD</div>
+      <div class="tab" id="tab-site" onclick="switchTab('site')">📋 Участок PRO</div>
     </div>
 
     <div id="view-guide"></div>
+    <div class="card" style="border-color:#1e3a8a;background:#0b1120;margin-top:12px;display:flex;gap:12px;align-items:center;">
+    src="author.jpg"
+
+      <div>
+        <div style="font-size:11px;color:#38bdf8;font-weight:800;margin-bottom:3px;">ℹ️ ABOUT THE AUTHOR • VEPALY-ONLINE</div>
+        <p style="font-size:12px;color:#cbd5e1;line-height:1.4;margin:0;">
+          Built by a practicing I&amp;C &amp; Commissioning Specialist (13+ years of field experience on major industrial and power projects). Designed for fast loop handovers, on-site CAD drafting, and crew coordination.
+        </p>
+      </div>
+    </div>
 
     <div id="view-calc" style="display:none;">
       <div class="card">
-        <h3>⚡ Live 4–20 mA Loop & Range Calculator</h3>
-        <p>Convert mA signal to engineering units & % span instantly</p>
+        <h3>⚡ Live 4–20 mA Loop &amp; Range Calculator</h3>
+        <p>Convert mA signal to engineering units &amp; % span instantly</p>
         <div class="calc-grid">
           <div><label style="font-size:11px;color:#9ca3af;">LRV (4 mA Value)</label><input type="number" id="lrv" class="calc-input" value="0" oninput="calcLoop()"></div>
           <div><label style="font-size:11px;color:#9ca3af;">URV (20 mA Value)</label><input type="number" id="urv" class="calc-input" value="100" oninput="calcLoop()"></div>
@@ -81,11 +100,11 @@
         <div class="card-top" onclick="checkProCalc()">
           <div>
             <h3>🌡️ Pt100 RTD Resistance Calculator (PRO)</h3>
-            <p>IEC 60751 temperature (°C) to Ohms (Ω) lookup</p>
+            <p>IEC 60751 temperature (°C) to Ohms (Ω) field lookup</p>
           </div>
-          <span class="tag-lock" id="pt-tag">LOCKED</span>
+          <span class="tag-lock pro-badge-site">PRO LOCK</span>
         </div>
-        <div id="pt100-body" style="display:none;margin-top:10px;">
+        <div class="site-pro-body" style="display:none;margin-top:10px;">
           <label style="font-size:11px;color:#9ca3af;">Temperature (°C)</label>
           <input type="number" id="pt-temp" class="calc-input" value="100" oninput="calcPt100()">
           <div class="calc-res" id="pt-out">138.51 Ω</div>
@@ -128,23 +147,107 @@
           </div>
         </div>
         <div class="calc-res" id="slope-out">Перепад высоты: 500.0 мм (0.50 м)</div>
+      </div>
 
-        <div style="margin-top:12px;font-size:12px;color:#cbd5e1;line-height:1.5;">
-          <b>Команды AutoCAD (EN / RU / TR):</b><br>
-          • <b>DIST (DI)</b> — Расстояние / Mesafe<br>
-          • <b>DIM (DLI)</b> — Размер / Ölçü<br>
-          • <b>SCALE (SC)</b> — Масштаб / Ölçek<br>
-          • <b>LAYER (LA)</b> — Слои / Katman<br>
-          • <b>PLOT (CTRL+P)</b> — Печать PDF / Yazdır
+      <div class="card">
+        <div class="card-top" onclick="openCadStudio()">
+          <div>
+            <h3>🖥️ Full AutoCAD &amp; P&amp;ID Studio (PRO)</h3>
+            <p>Полноэкранный векторный чертёжник: ORTHO 90°, размеры, поворот клапанов (Г/В), теги КИПиА и экспорт PNG</p>
+          </div>
+          <span class="tag-lock pro-badge-site">PRO LOCK</span>
+        </div>
+        <button type="button" onclick="openCadStudio()" style="width:100%;margin-top:10px;padding:12px;border-radius:10px;border:none;background:linear-gradient(90deg,#2563eb,#0ea5e9);color:#fff;font-weight:bold;font-size:14px;">
+          🚀 Открыть Full CAD Studio (PRO)
+        </button>
+      </div>
+    </div>
+
+    <div id="view-site" style="display:none;">
+      <div class="card">
+        <div class="card-top" onclick="checkProSite()">
+          <div>
+            <h3>🗺️ Карта заданий участка (PRO)</h3>
+            <p>Загрузите фото/план объекта или начертите схему и расставьте точки заданий</p>
+          </div>
+          <span class="tag-lock pro-badge-site">PRO LOCK</span>
+        </div>
+        <div class="site-pro-body" style="display:none;margin-top:10px;">
+          <input type="file" id="map-upload" accept="image/*" onchange="loadMapImage(event)" style="width:100%;font-size:12px;color:#cbd5e1;margin-bottom:8px;">
+          <div style="display:flex;gap:6px;margin-bottom:8px;">
+            <button type="button" onclick="setMapMode('pin')" id="mm-pin" style="flex:1;padding:8px;border-radius:8px;border:1px solid #3b82f6;background:#1e3a8a;color:#fff;font-size:12px;">📍 Точка задания</button>
+            <button type="button" onclick="setMapMode('draw')" id="mm-draw" style="flex:1;padding:8px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#cbd5e1;font-size:12px;">✏️ Линия зоны</button>
+          </div>
+          <canvas id="task-map-canvas" width="320" height="230" style="width:100%;height:230px;background:#090d16;border:1px solid #334155;border-radius:10px;touch-action:none;display:block;"></canvas>
+          <div style="display:flex;gap:6px;margin-top:8px;">
+            <button type="button" onclick="undoTaskMap()" style="flex:1;padding:9px;border-radius:8px;border:1px solid #475569;background:#1e293b;color:#fff;font-size:12px;">↩ Назад</button>
+            <button type="button" onclick="clearTaskMap()" style="flex:1;padding:9px;border-radius:8px;border:1px solid #ef4444;background:#450a0a;color:#fca5a5;font-size:12px;">🗑 Очистить</button>
+            <button type="button" onclick="saveTaskMap()" style="flex:1;padding:9px;border-radius:8px;border:none;background:#10b981;color:#052e16;font-weight:bold;font-size:12px;">💾 PNG Карта</button>
+          </div>
         </div>
       </div>
 
       <div class="card">
-        <h3>🖥️ Full AutoCAD & P&ID Studio (PRO)</h3>
-        <p>Полноэкранный векторный чертёжник: ORTHO 90°, размеры, поворот клапанов, теги КИПиА и экспорт</p>
-        <button type="button" onclick="openCadStudio()" style="width:100%;margin-top:10px;padding:12px;border-radius:10px;border:none;background:linear-gradient(90deg,#2563eb,#0ea5e9);color:#fff;font-weight:bold;font-size:14px;">
-          🚀 Открыть Full CAD Studio (Весь экран)
-        </button>
+        <div class="card-top" onclick="checkProSite()">
+          <div>
+            <h3>👷 Список работников и ответственных (PRO)</h3>
+            <p>Супервайзер, Формен и состав бригады на смену</p>
+          </div>
+          <span class="tag-lock pro-badge-site">PRO LOCK</span>
+        </div>
+        <div class="site-pro-body" style="display:none;margin-top:10px;">
+          <div class="calc-grid">
+            <div>
+              <label style="font-size:11px;color:#9ca3af;">Должность / Роль</label>
+              <select id="crew-role" class="calc-input">
+                <option value="Supervisor">Supervisor (Супервайзер)</option>
+                <option value="Foreman">Foreman (Формен)</option>
+                <option value="Worker" selected>Worker (Монтажник/КИП)</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:11px;color:#9ca3af;">ФИО / Имя</label>
+              <input type="text" id="crew-name" class="calc-input" placeholder="Иван П. / Арманд">
+            </div>
+          </div>
+          <div style="margin-top:6px;">
+            <label style="font-size:11px;color:#9ca3af;">Участок / Задание</label>
+            <input type="text" id="crew-zone" class="calc-input" placeholder="Зона 2, монтаж импульсных линий">
+          </div>
+          <div style="display:flex;gap:6px;margin-top:8px;">
+            <button type="button" onclick="addCrew()" style="flex:1;padding:10px;border-radius:8px;border:none;background:#2563eb;color:#fff;font-weight:bold;font-size:12px;">➕ Добавить</button>
+            <button type="button" onclick="copyCrewList()" style="flex:1;padding:10px;border-radius:8px;border:1px solid #10b981;background:#064e3b;color:#6ee7b7;font-weight:bold;font-size:12px;">📋 Копировать всё</button>
+          </div>
+          <div id="crew-list" style="margin-top:10px;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top" onclick="checkProSite()">
+          <div>
+            <h3>📅 Календарь работ / Агенда (PRO)</h3>
+            <p>Планирование смен, проверок QA/QC и сроков сдачи</p>
+          </div>
+          <span class="tag-lock pro-badge-site">PRO LOCK</span>
+        </div>
+        <div class="site-pro-body" style="display:none;margin-top:10px;">
+          <div class="calc-grid">
+            <div>
+              <label style="font-size:11px;color:#9ca3af;">Дата</label>
+              <input type="date" id="ag-date" class="calc-input">
+            </div>
+            <div>
+              <label style="font-size:11px;color:#9ca3af;">Время / Смена</label>
+              <input type="text" id="ag-time" class="calc-input" value="08:00">
+            </div>
+          </div>
+          <div style="margin-top:6px;">
+            <label style="font-size:11px;color:#9ca3af;">Задача / Событие</label>
+            <input type="text" id="ag-task" class="calc-input" placeholder="Сдача контура PT-1001 инспектору">
+          </div>
+          <button type="button" onclick="addAgenda()" style="width:100%;margin-top:8px;padding:10px;border-radius:8px;border:none;background:#10b981;color:#052e16;font-weight:bold;font-size:12px;">➕ Записать в календарь</button>
+          <div id="agenda-list" style="margin-top:10px;"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -188,6 +291,8 @@
       <h3 style="color:#fbbf24;margin-top:0;">Unlock PRO Access</h3>
       <p style="font-size:13px;color:#d1d5db;line-height:1.4;">Send your Device ID (<b id="modal-id" style="color:#fbbf24;">MC-0000</b>) to get your personal activation key:</p>
       <button class="btn-copy" onclick="copyId()">📋 Copy My Device ID</button>
+            <button class="btn-copy" id="btn-wa-order" onclick="orderWhatsApp()" style="background:#065f46;color:#6ee7b7;border-color:#10b981;">💬 Заказать ключ в WhatsApp</button>
+
       <div id="copy-note" style="font-size:11px;color:#34d399;margin-bottom:8px;min-height:14px;"></div>
       <input type="text" id="key-input" placeholder="PRO-30-XXXXXX">
       <div id="err-msg" style="color:#f87171;font-size:12px;margin-top:6px;min-height:16px;"></div>
@@ -252,7 +357,6 @@ const MODULES = [
     ]
   }
 ];
-
 function getDeviceId() {
   let id = localStorage.getItem("eg_dev_id");
   if (!id) {
@@ -293,13 +397,18 @@ function render(filter = "") {
     const daysLeft = Math.ceil((Number(localStorage.getItem("eg_exp")) - Date.now()) / 86400000);
     statusEl.textContent = daysLeft > 500 ? "PRO Lifetime" : "PRO (" + daysLeft + "d left)";
     statusEl.style.color = "#6ee7b7";
-    document.getElementById("pt-tag").textContent = "OPEN";
-    document.getElementById("pt-tag").className = "tag-free";
-    document.getElementById("pt100-body").style.display = "block";
   } else {
     statusEl.textContent = "Free Preview";
     statusEl.style.color = "#9ca3af";
   }
+
+  document.querySelectorAll(".pro-badge-site").forEach(el => {
+    el.textContent = unlocked ? "OPEN" : "PRO LOCK";
+    el.className = unlocked ? "tag-free pro-badge-site" : "tag-lock pro-badge-site";
+  });
+  document.querySelectorAll(".site-pro-body").forEach(el => {
+    el.style.display = unlocked ? "block" : "none";
+  });
 
   const list = document.getElementById("view-guide");
   list.innerHTML = "";
@@ -344,15 +453,13 @@ function toggleBox(idx, allowed) {
   b.style.display = b.style.display === "block" ? "none" : "block";
 }
 
-function filterTerms() {
-  render(document.getElementById("search").value);
-}
+function filterTerms() { render(document.getElementById("search").value); }
 
 function switchTab(tab) {
-  document.getElementById("view-guide").style.display = tab === "guide" ? "block" : "none";
-  document.getElementById("view-calc").style.display = tab === "calc" ? "block" : "none";
-  document.getElementById("tab-guide").className = tab === "guide" ? "tab active" : "tab";
-  document.getElementById("tab-calc").className = tab === "calc" ? "tab active" : "tab";
+  ["guide", "calc", "site"].forEach(t => {
+    document.getElementById("view-" + t).style.display = (t === tab) ? "block" : "none";
+    document.getElementById("tab-" + t).className = (t === tab) ? "tab active" : "tab";
+  });
 }
 
 function calcLoop() {
@@ -382,9 +489,8 @@ function calcCad() {
   document.getElementById("slope-out").textContent = "Перепад высоты: " + dropMm.toFixed(1) + " мм (" + (dropMm / 1000).toFixed(2) + " м)";
 }
 
-function checkProCalc() {
-  if (!isUnlocked()) openModal();
-}
+function checkProCalc() { if (!isUnlocked()) openModal(); }
+function checkProSite() { if (!isUnlocked()) openModal(); }
 
 function copyId() {
   const id = getDeviceId();
@@ -397,9 +503,7 @@ function openModal() {
   document.getElementById("modal").style.display = "flex";
 }
 
-function closeModal() {
-  document.getElementById("modal").style.display = "none";
-}
+function closeModal() { document.getElementById("modal").style.display = "none"; }
 
 function activateKey() {
   const raw = document.getElementById("key-input").value.trim().toUpperCase();
@@ -410,8 +514,7 @@ function activateKey() {
   }
   const days = parseInt(parts[1], 10);
   const sig = parts[2];
-  const devId = getDeviceId();
-  const expected = String(hashCode(devId + "::" + days + "::" + SECRET_SALT));
+  const expected = String(hashCode(getDeviceId() + "::" + days + "::" + SECRET_SALT));
   if (sig !== expected || isNaN(days) || days <= 0) {
     document.getElementById("err-msg").textContent = "Key does not match this Device ID.";
     return;
@@ -419,6 +522,151 @@ function activateKey() {
   localStorage.setItem("eg_exp", String(Date.now() + days * 86400000));
   closeModal();
   render(document.getElementById("search").value);
+}
+
+let mapMode = "pin";
+let mapBgImg = null;
+let mapItems = [];
+let mapLineStart = null;
+
+function setMapMode(m) {
+  mapMode = m;
+  mapLineStart = null;
+  document.getElementById("mm-pin").style.background = (m === "pin") ? "#1e3a8a" : "#0f172a";
+  document.getElementById("mm-draw").style.background = (m === "draw") ? "#1e3a8a" : "#0f172a";
+}
+
+function loadMapImage(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    const img = new Image();
+    img.onload = function() { mapBgImg = img; drawTaskMap(); };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function drawTaskMap() {
+  const c = document.getElementById("task-map-canvas");
+  if (!c) return;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#090d16";
+  ctx.fillRect(0, 0, c.width, c.height);
+  if (mapBgImg) {
+    ctx.drawImage(mapBgImg, 0, 0, c.width, c.height);
+  } else {
+    ctx.strokeStyle = "#1e293b";
+    for (let x = 0; x <= c.width; x += 20) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, c.height); ctx.stroke(); }
+    for (let y = 0; y <= c.height; y += 20) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(c.width, y); ctx.stroke(); }
+  }
+  mapItems.forEach((it, idx) => {
+    if (it.type === "line") {
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(it.x1, it.y1); ctx.lineTo(it.x2, it.y2); ctx.stroke();
+    } else {
+      ctx.fillStyle = "#ef4444"; ctx.strokeStyle = "#fff"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(it.x, it.y, 9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#fff"; ctx.font = "bold 10px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(String(idx + 1), it.x, it.y + 3);
+      ctx.fillStyle = "#fbbf24"; ctx.textAlign = "left";
+      ctx.fillText(it.label, it.x + 12, it.y + 4);
+    }
+  });
+}
+
+(function initTaskMap() {
+  const c = document.getElementById("task-map-canvas");
+  if (!c) return;
+  c.addEventListener("pointerdown", function(e) {
+    const rect = c.getBoundingClientRect();
+    const x = (e.clientX - rect.left) * (c.width / rect.width);
+    const y = (e.clientY - rect.top) * (c.height / rect.height);
+    if (mapMode === "pin") {
+      const label = prompt("Название задания в этой точке:", "Монтаж PT-101") || "Задание";
+      mapItems.push({ type: "pin", x, y, label });
+    } else {
+      if (!mapLineStart) { mapLineStart = { x, y }; }
+      else { mapItems.push({ type: "line", x1: mapLineStart.x, y1: mapLineStart.y, x2: x, y2: y }); mapLineStart = null; }
+    }
+    drawTaskMap();
+  });
+  drawTaskMap();
+})();
+
+function undoTaskMap() { mapItems.pop(); drawTaskMap(); }
+function clearTaskMap() { mapItems = []; mapBgImg = null; drawTaskMap(); }
+function saveTaskMap() {
+  const link = document.createElement("a");
+  link.download = "Work_Task_Map.png";
+  link.href = document.getElementById("task-map-canvas").toDataURL("image/png");
+  link.click();
+}
+
+let crewData = JSON.parse(localStorage.getItem("eg_crew") || "[]");
+function renderCrew() {
+  const box = document.getElementById("crew-list");
+  if (!box) return;
+  box.innerHTML = crewData.map((c, i) => `
+    <div class="term-row" style="display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <b style="color:#fbbf24;">[${c.role}]</b> <b>${c.name}</b><br>
+        <span style="font-size:11px;color:#9ca3af;">📍 ${c.zone}</span>
+      </div>
+      <button type="button" onclick="delCrew(${i})" style="background:#450a0a;color:#fca5a5;border:none;border-radius:6px;padding:5px 8px;">✕</button>
+    </div>
+  `).join("");
+}
+function addCrew() {
+  const role = document.getElementById("crew-role").value;
+  const name = document.getElementById("crew-name").value.trim();
+  const zone = document.getElementById("crew-zone").value.trim() || "Основной участок";
+  if (!name) return;
+  crewData.push({ role, name, zone });
+  localStorage.setItem("eg_crew", JSON.stringify(crewData));
+  document.getElementById("crew-name").value = "";
+  renderCrew();
+}
+function delCrew(i) {
+  crewData.splice(i, 1);
+  localStorage.setItem("eg_crew", JSON.stringify(crewData));
+  renderCrew();
+}
+function copyCrewList() {
+  const txt = crewData.map((c, i) => `${i + 1}. [${c.role}] ${c.name} — ${c.zone}`).join("\n");
+  if (navigator.clipboard && txt) navigator.clipboard.writeText("Состав бригады:\n" + txt);
+  alert("Список бригады скопирован!");
+}
+
+let agendaData = JSON.parse(localStorage.getItem("eg_agenda") || "[]");
+function renderAgenda() {
+  const box = document.getElementById("agenda-list");
+  if (!box) return;
+  box.innerHTML = agendaData.map((a, i) => `
+    <div class="term-row" style="display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <b style="color:#38bdf8;">${a.date} • ${a.time}</b><br>
+        <span style="font-size:12px;">${a.task}</span>
+      </div>
+      <button type="button" onclick="delAgenda(${i})" style="background:#450a0a;color:#fca5a5;border:none;border-radius:6px;padding:5px 8px;">✕</button>
+    </div>
+  `).join("");
+}
+function addAgenda() {
+  const date = document.getElementById("ag-date").value || new Date().toISOString().slice(0, 10);
+  const time = document.getElementById("ag-time").value.trim() || "08:00";
+  const task = document.getElementById("ag-task").value.trim();
+  if (!task) return;
+  agendaData.push({ date, time, task });
+  localStorage.setItem("eg_agenda", JSON.stringify(agendaData));
+  document.getElementById("ag-task").value = "";
+  renderAgenda();
+}
+function delAgenda(i) {
+  agendaData.splice(i, 1);
+  localStorage.setItem("eg_agenda", JSON.stringify(agendaData));
+  renderAgenda();
 }
 
 let stTool = "pipe";
@@ -429,14 +677,13 @@ let stStart = null;
 let stStampData = null;
 
 function openCadStudio() {
+  if (!isUnlocked()) { openModal(); return; }
   document.getElementById("cad-studio").style.display = "flex";
   resizeStudioCanvas();
   drawStudio();
 }
 
-function closeCadStudio() {
-  document.getElementById("cad-studio").style.display = "none";
-}
+function closeCadStudio() { document.getElementById("cad-studio").style.display = "none"; }
 
 function resizeStudioCanvas() {
   const c = document.getElementById("studio-canvas");
@@ -509,75 +756,40 @@ function drawStudio() {
 
   stItems.forEach(it => {
     if (it.type === "pipe") {
-      ctx.save();
-      ctx.strokeStyle = "#38bdf8";
-      ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(it.x1, it.y1); ctx.lineTo(it.x2, it.y2); ctx.stroke();
-      ctx.restore();
+      ctx.save(); ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(it.x1, it.y1); ctx.lineTo(it.x2, it.y2); ctx.stroke(); ctx.restore();
     } else if (it.type === "signal") {
-      ctx.save();
-      ctx.strokeStyle = "#facc15";
-      ctx.lineWidth = 2;
-      ctx.setLineDash([6, 4]);
-      ctx.beginPath(); ctx.moveTo(it.x1, it.y1); ctx.lineTo(it.x2, it.y2); ctx.stroke();
-      ctx.restore();
+      ctx.save(); ctx.strokeStyle = "#facc15"; ctx.lineWidth = 2; ctx.setLineDash([6, 4]);
+      ctx.beginPath(); ctx.moveTo(it.x1, it.y1); ctx.lineTo(it.x2, it.y2); ctx.stroke(); ctx.restore();
     } else if (it.type === "dim") {
-      ctx.save();
-      ctx.strokeStyle = "#f43f5e";
-      ctx.fillStyle = "#fb7185";
-      ctx.lineWidth = 1.5;
+      ctx.save(); ctx.strokeStyle = "#f43f5e"; ctx.fillStyle = "#fb7185"; ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.moveTo(it.x1, it.y1); ctx.lineTo(it.x2, it.y2); ctx.stroke();
-      [[it.x1, it.y1], [it.x2, it.y2]].forEach(pt => {
-        ctx.beginPath(); ctx.arc(pt[0], pt[1], 3, 0, Math.PI * 2); ctx.fill();
-      });
+      [[it.x1, it.y1], [it.x2, it.y2]].forEach(pt => { ctx.beginPath(); ctx.arc(pt[0], pt[1], 3, 0, Math.PI * 2); ctx.fill(); });
       const distPx = Math.hypot(it.x2 - it.x1, it.y2 - it.y1);
       const meters = ((distPx / step) * stGridMeters).toFixed(2) + " м";
-      ctx.font = "bold 12px monospace";
-      ctx.textAlign = "center";
-      ctx.fillText(meters, (it.x1 + it.x2) / 2, (it.y1 + it.y2) / 2 - 8);
-      ctx.restore();
+      ctx.font = "bold 12px monospace"; ctx.textAlign = "center";
+      ctx.fillText(meters, (it.x1 + it.x2) / 2, (it.y1 + it.y2) / 2 - 8); ctx.restore();
     } else if (it.type === "inst") {
-      ctx.save();
-      ctx.fillStyle = "#060911";
-      ctx.strokeStyle = "#10b981";
-      ctx.lineWidth = 2.2;
+      ctx.save(); ctx.fillStyle = "#060911"; ctx.strokeStyle = "#10b981"; ctx.lineWidth = 2.2;
       ctx.beginPath(); ctx.arc(it.x, it.y, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(it.x - 16, it.y); ctx.lineTo(it.x + 16, it.y); ctx.stroke();
-      ctx.fillStyle = "#34d399";
-      ctx.font = "bold 10px sans-serif";
-      ctx.textAlign = "center";
+      ctx.fillStyle = "#34d399"; ctx.font = "bold 10px sans-serif"; ctx.textAlign = "center";
       ctx.fillText(it.tag, it.x, it.y - 3);
-      ctx.fillStyle = "#a7f3d0";
-      ctx.font = "9px monospace";
-      ctx.fillText(it.num, it.x, it.y + 11);
-      ctx.restore();
+      ctx.fillStyle = "#a7f3d0"; ctx.font = "9px monospace";
+      ctx.fillText(it.num, it.x, it.y + 11); ctx.restore();
     } else if (it.type === "valve") {
-      ctx.save();
-      ctx.translate(it.x, it.y);
+      ctx.save(); ctx.translate(it.x, it.y);
       if (it.vert) ctx.rotate(Math.PI / 2);
-      ctx.fillStyle = "#060911";
-      ctx.strokeStyle = "#f59e0b";
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      ctx.moveTo(-12, -8);
-      ctx.lineTo(12, 8);
-      ctx.lineTo(12, -8);
-      ctx.lineTo(-12, 8);
-      ctx.closePath();
+      ctx.fillStyle = "#060911"; ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(-12, -8); ctx.lineTo(12, 8); ctx.lineTo(12, -8); ctx.lineTo(-12, 8); ctx.closePath();
       ctx.fill(); ctx.stroke();
       if (it.vert) ctx.rotate(-Math.PI / 2);
-      ctx.fillStyle = "#fbbf24";
-      ctx.font = "bold 10px sans-serif";
+      ctx.fillStyle = "#fbbf24"; ctx.font = "bold 10px sans-serif";
       ctx.textAlign = it.vert ? "left" : "center";
-      ctx.fillText(it.tag, it.vert ? 13 : 0, it.vert ? 4 : -12);
-      ctx.restore();
+      ctx.fillText(it.tag, it.vert ? 13 : 0, it.vert ? 4 : -12); ctx.restore();
     } else if (it.type === "text") {
-      ctx.save();
-      ctx.fillStyle = "#e2e8f0";
-      ctx.font = "bold 12px sans-serif";
-      ctx.textAlign = "left";
-      ctx.fillText(it.label, it.x, it.y);
-      ctx.restore();
+      ctx.save(); ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 12px sans-serif"; ctx.textAlign = "left";
+      ctx.fillText(it.label, it.x, it.y); ctx.restore();
     }
   });
 
@@ -589,34 +801,17 @@ function drawStudio() {
   if (stStampData) {
     const w = 210, h = 54;
     const sx = c.width - w - 10, sy = c.height - h - 46;
-    ctx.fillStyle = "rgba(15,23,42,0.95)";
-    ctx.strokeStyle = "#38bdf8";
-    ctx.lineWidth = 1.5;
-    ctx.fillRect(sx, sy, w, h);
-    ctx.strokeRect(sx, sy, w, h);
-    ctx.fillStyle = "#38bdf8";
-    ctx.font = "bold 10px monospace";
-    ctx.textAlign = "left";
+    ctx.fillStyle = "rgba(15,23,42,0.95)"; ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 1.5;
+    ctx.fillRect(sx, sy, w, h); ctx.strokeRect(sx, sy, w, h);
+    ctx.fillStyle = "#38bdf8"; ctx.font = "bold 10px monospace"; ctx.textAlign = "left";
     ctx.fillText("PROJECT: " + stStampData.proj, sx + 8, sy + 16);
-    ctx.fillStyle = "#e2e8f0";
-    ctx.fillText("DWG NO:  " + stStampData.dwg, sx + 8, sy + 31);
-    ctx.fillStyle = "#94a3b8";
-    ctx.fillText("ENG:     " + stStampData.eng, sx + 8, sy + 46);
+    ctx.fillStyle = "#e2e8f0"; ctx.fillText("DWG NO:  " + stStampData.dwg, sx + 8, sy + 31);
+    ctx.fillStyle = "#94a3b8"; ctx.fillText("ENG:     " + stStampData.eng, sx + 8, sy + 46);
   }
 }
 
-function studioUndo() {
-  if (stStart) { stStart = null; } else { stItems.pop(); }
-  drawStudio();
-}
-
-function studioClear() {
-  stItems = [];
-  stStart = null;
-  stStampData = null;
-  drawStudio();
-}
-
+function studioUndo() { if (stStart) { stStart = null; } else { stItems.pop(); } drawStudio(); }
+function studioClear() { stItems = []; stStart = null; stStampData = null; drawStudio(); }
 function studioStamp() {
   const proj = prompt("Название объекта / установки:", "UNIT-22 GAS PLANT") || "FIELD SITE";
   const dwg = prompt("Номер чертежа / P&ID:", "PID-2201-REV.A") || "SKETCH-01";
@@ -624,12 +819,10 @@ function studioStamp() {
   stStampData = { proj, dwg, eng };
   drawStudio();
 }
-
 function studioExport() {
-  const c = document.getElementById("studio-canvas");
   const link = document.createElement("a");
   link.download = "Vepaly_CAD_Drawing.png";
-  link.href = c.toDataURL("image/png");
+  link.href = document.getElementById("studio-canvas").toDataURL("image/png");
   link.click();
 }
 
@@ -662,7 +855,7 @@ function studioExport() {
       stItems.push({ type: "inst", x, y, tag, num });
     } else if (stTool === "valve") {
       const tag = (prompt("Тип арматуры (XV, FCV, PSV, PCV, HV):", "XV") || "XV").toUpperCase();
-      const dir = (prompt("Положение: Г (горизонтально) или В (вертикально):", "Г") || "Г").toUpperCase();
+            const dir = (prompt("Положение: Г (горизонтально) или В (вертикально):", "Г") || "Г").toUpperCase();
       const vert = (dir === "В" || dir === "V");
       stItems.push({ type: "valve", x, y, tag, vert });
     } else if (stTool === "text") {
@@ -672,8 +865,107 @@ function studioExport() {
     drawStudio();
   });
 })();
+let appLang = localStorage.getItem("eg_lang") || "ru";
 
+const UI_TEXT = {
+  ru: {
+    search: "🔍 Поиск термина на EN, RU или TR...",
+    tGuide: "📚 Словарь",
+    tCalc: "🧮 4–20 & CAD",
+    tSite: "📋 Участок PRO",
+    unlock: "🔑 Открыть PRO",
+    waBtn: "💬 Заказать ключ в WhatsApp",
+    waMsg: "Здравствуйте! Хочу купить PRO-ключ для Engineer's Field Pro. Мой Device ID: "
+  },
+  en: {
+    search: "🔍 Search any term in EN, RU, or TR...",
+    tGuide: "📚 Dictionary",
+    tCalc: "🧮 4–20 & CAD",
+    tSite: "📋 Site PRO",
+    unlock: "🔑 Unlock PRO",
+    waBtn: "💬 Order PRO Key on WhatsApp",
+    waMsg: "Hello! I want to buy a PRO key for Engineer's Field Pro. My Device ID: "
+  },
+  tr: {
+    search: "🔍 EN, RU veya TR terim ara...",
+    tGuide: "📚 Sözlük",
+    tCalc: "🧮 4–20 & CAD",
+    tSite: "📋 Saha PRO",
+    unlock: "🔑 PRO Aç",
+    waBtn: "💬 WhatsApp'tan PRO Anahtar Al",
+    waMsg: "Merhaba! Engineer's Field Pro için PRO anahtar almak istiyorum. Device ID: "
+  }
+};
+
+function setAppLang(lang) {
+  appLang = lang;
+  localStorage.setItem("eg_lang", lang);
+  const t = UI_TEXT[lang] || UI_TEXT.ru;
+  document.getElementById("search").placeholder = t.search;
+  document.getElementById("tab-guide").textContent = t.tGuide;
+  document.getElementById("tab-calc").textContent = t.tCalc;
+  document.getElementById("tab-site").textContent = t.tSite;
+  document.querySelector(".unlock-btn").textContent = t.unlock;
+  const wa = document.getElementById("btn-wa-order");
+  if (wa) wa.textContent = t.waBtn;
+
+  ["ru", "en", "tr"].forEach(l => {
+    const b = document.getElementById("lang-" + l);
+    if (b) {
+      b.style.background = (l === lang) ? "#1e3a8a" : "#111827";
+      b.style.borderColor = (l === lang) ? "#3b82f6" : "#1f2937";
+      b.style.color = (l === lang) ? "#fff" : "#9ca3af";
+    }
+  });
+}
+
+function orderWhatsApp() {
+  const id = getDeviceId();
+  const t = UI_TEXT[appLang] || UI_TEXT.ru;
+  const msg = encodeURIComponent(t.waMsg + id);
+    window.open("https://wa.me" + msg, "_blank");
+
+}
+
+setAppLang(appLang);
+
+renderCrew();
+renderAgenda();
 render();
 </script>
+  <button id="installBtn" style="display:none; width:100%; padding:12px; margin-top:10px; background:#10b981; color:#fff; border:none; border-radius:8px; font-weight:bold;">
+  📲 Установить приложение (Оффлайн)
+</button>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js');
+    });
+  }
+
+  let deferredPrompt;
+  const installBtn = document.getElementById('installBtn');
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (installBtn) installBtn.style.display = 'block';
+  });
+
+  if (installBtn) {
+    installBtn.addEventListener('click', async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        installBtn.style.display = 'none';
+      }
+    });
+  }
+</script>
+
+
+
 </body>
 </html>
